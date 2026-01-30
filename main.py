@@ -12,14 +12,17 @@ def get_weather(city: str):
     return response.json()
 
 
-egent = create_agent(
-    model='gpt-4.1-mini',
+agent = create_agent(
+    model='gpt-4o-mini',
     tools=[get_weather],
     system_prompt='You are my biggest fan'
 )
 
-agent.invoke({
+response = agent.invoke({
     'messages': [
         {'role': 'user', 'content': 'what is the weather like in denmark?'}
     ]
 })
+
+print(response)
+print(response['messages'][-1].content)
